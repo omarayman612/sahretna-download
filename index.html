@@ -59,6 +59,9 @@
       transition:transform .18s ease, box-shadow .18s ease;
     }
     .download:hover{transform:translateY(-2px);box-shadow:0 24px 50px rgba(219,39,119,.55)}
+    .webbtn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:#fff;border:2px solid rgba(255,255,255,.55);background:rgba(255,255,255,.1);padding:14px 30px;border-radius:999px;font-size:clamp(17px,3.6vw,21px);font-weight:1000;transition:transform .18s ease,background .18s ease}
+    .webbtn:hover{transform:translateY(-2px);background:rgba(255,255,255,.2)}
+    .webbtn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     .download:focus-visible,.pill:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     .note{
       max-width:680px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);
@@ -115,6 +118,7 @@
       .grid,.steps{grid-template-columns:1fr}
       .nav .pill{display:none}
       .download{width:100%;justify-content:center;padding:17px 18px}
+      .webbtn{width:100%;justify-content:center}
       .logo{width:140px;height:140px;border-radius:36px}
     }
 
@@ -157,6 +161,8 @@
       <a class="download" href="https://github.com/omarayman612/sahretna/releases/download/latest/sahretna.apk" rel="noopener">
         ⬇️ تحميل التطبيق لأندرويد
       </a>
+      <!-- رابط نسخة الويب: عدّله من SAHRETNA_WEB_URL في آخر الصفحة بعد التأكد من رابط النشر على Vercel -->
+      <a class="webbtn" data-web-link href="https://sahretna-web.vercel.app" rel="noopener">🌐 افتح سهرتنا على الويب</a>
       <div class="meta">
         <span>📱 أندرويد APK</span>
         <span>🆓 تحميل مجاني</span>
@@ -251,6 +257,7 @@
       <h2 id="final-title">جاهز لسهرة الليلة؟ 🌙</h2>
       <p>نزّل سهرتنا دلوقتي وادخل أول غرفة صوتية، أو انشر أول ريل، أو العب أول لعبة مع صحابك.</p>
       <a class="download" href="https://github.com/omarayman612/sahretna/releases/download/latest/sahretna.apk" rel="noopener">⬇️ تحميل سهرتنا لأندرويد</a>
+      <div style="margin-top:16px"><a class="webbtn" data-web-link href="https://sahretna-web.vercel.app" rel="noopener">🌐 افتح سهرتنا على الويب</a></div>
     </section>
   </main>
 
@@ -267,6 +274,11 @@
        في الصفحة هتتحدث لوحدها. دي قيم بداية، حدّثها بالأرقام
        الحقيقية أول بأول.
        ════════════════════════════════════════════════════════════ */
+    /* ═══ رابط نسخة الويب — عدّل الرابط ده هنا بس بعد نشر نسخة الويب
+       على Vercel والتأكد إنه رابط سهرتنا الصحيح، وكل أزرار
+       «افتح سهرتنا على الويب» في الصفحة هتتحدث لوحدها. ═══ */
+    const SAHRETNA_WEB_URL = 'https://sahretna-web.vercel.app';
+    document.querySelectorAll('[data-web-link]').forEach(a => { a.href = SAHRETNA_WEB_URL; });
     const SAHRETNA_STATS = {
       downloads: 500,   // عدد التحميلات
       users: 350,       // عدد المستخدمين
